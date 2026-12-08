@@ -308,6 +308,15 @@ input#nm{border-radius:4px!important;background:transparent!important}
 #buddy .blob{transform-origin:48px 106px;transform-box:view-box;animation:squish 1.8s ease-in-out infinite}
 #buddy .arm-l{transform-origin:39px 70px;transform-box:view-box;animation:flap 2.4s ease-in-out infinite}
 #buddy .arm-r{transform-origin:57px 70px;transform-box:view-box;animation:flap 2.4s ease-in-out infinite reverse}
+#buddy .eyes-shut,#buddy .zzz,#buddy .mug{display:none}
+#buddy.sleep .eye{display:none}#buddy.sleep .eyes-shut,#buddy.sleep .zzz{display:inline}#buddy.sleep .bot{animation:snooze 3.2s ease-in-out infinite}
+#buddy .zzz text{transform-box:fill-box;animation:zfloat 2.6s ease-out infinite}#buddy .zzz .z2{animation-delay:1.3s}
+#buddy.coffee .mug{display:inline}#buddy .steam{animation:steam 1.6s ease-in-out infinite}
+#buddy.dizzy .pupil{animation:orbit .45s linear infinite}#buddy.dizzy .bot{animation:wobble .5s ease-in-out 5}
+@keyframes snooze{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(-7deg) translateY(1px)}}
+@keyframes zfloat{0%{opacity:0;transform:translate(0,4px)}25%{opacity:1}100%{opacity:0;transform:translate(7px,-12px)}}
+@keyframes steam{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:.9;transform:translateY(-2px)}}
+@keyframes orbit{0%{transform:translate(4px,0)}25%{transform:translate(0,4px)}50%{transform:translate(-4px,0)}75%{transform:translate(0,-4px)}100%{transform:translate(4px,0)}}
 #buddy .m-wow,#buddy .m-sad,#buddy .f404,#buddy .f-load,#buddy .legs{display:none}
 #buddy.sad .eyes{display:none}#buddy.sad .f404{display:inline}
 #buddy.loading .eyes,#buddy.loading .m-happy,#buddy.loading .m-wow,#buddy.loading .m-sad{display:none!important}#buddy.loading .f-load{display:inline}
@@ -405,17 +414,20 @@ document.documentElement.dataset.mode=m; if(A[t.accent]) document.documentElemen
     <ellipse cx="33" cy="14" rx="8" ry="3.5" fill="#fff" opacity=".5" transform="rotate(-22 33 14)"/>
     <path d="M57 8.5 Q67 11 72 19" stroke="#fff" stroke-width="2" opacity=".45" fill="none" stroke-linecap="round"/>
     <g class="arm-l"><path d="M39 70 Q30.5 84 24 98" stroke="#2B3A67" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="24" cy="101.5" r="4.6" fill="#fff" stroke="#2C2C2A" stroke-width="1.2"/></g>
+    <g class="mug"><path class="steam" d="M18.5 84 q-2 -3 0 -6 q2 -3 0 -6 M23.5 84 q-2 -3 0 -6 q2 -3 0 -6" stroke="#B4B2A9" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M27 91 q5 0 5 4 q0 4 -5 4" stroke="#2C2C2A" stroke-width="1.3" fill="none"/><rect x="15" y="87.5" width="12" height="13" rx="2" fill="#fff" stroke="#2C2C2A" stroke-width="1.2"/><rect x="15.6" y="91.5" width="10.8" height="3" fill="#FF5CA8"/></g>
     <g class="arm-r"><path d="M57 70 Q65.5 84 72 98" stroke="#2B3A67" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="72" cy="101.5" r="4.6" fill="#fff" stroke="#2C2C2A" stroke-width="1.2"/></g>
     <g class="arm-wave"><path d="M57 70 L79 63" stroke="#2B3A67" stroke-width="5" fill="none" stroke-linecap="round"/><g class="forearm"><path d="M79 63 L83 41" stroke="#2B3A67" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="83.5" cy="37" r="4.6" fill="#fff" stroke="#2C2C2A" stroke-width="1.2"/></g></g>
-    <g class="eyes"><g class="eye"><circle cx="37" cy="32" r="11" fill="#fff" stroke="#2C2C2A" stroke-width="1.2"/><circle cx="40" cy="33" r="3.6" fill="#111"/></g>
-    <g class="eye"><circle cx="61" cy="31" r="10" fill="#fff" stroke="#2C2C2A" stroke-width="1.2"/><circle cx="63" cy="32" r="3.4" fill="#111"/></g>
+    <g class="eyes"><g class="eye"><circle cx="37" cy="32" r="11" fill="#fff" stroke="#2C2C2A" stroke-width="1.2"/><circle class="pupil" cx="40" cy="33" r="3.6" fill="#111"/></g>
+    <g class="eye"><circle cx="61" cy="31" r="10" fill="#fff" stroke="#2C2C2A" stroke-width="1.2"/><circle class="pupil" cx="63" cy="32" r="3.4" fill="#111"/></g>
     <path d="M28 17 Q34 14 40 17 M55 16 Q61 13 67 17" stroke="#2C2C2A" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>
+    <g class="eyes-shut"><path d="M28 33 Q37 38 46 33 M52 32 Q61 37 70 32" stroke="#2C2C2A" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>
     <g class="m-happy"><path d="M44 48 Q49 53 55 47" stroke="#2C2C2A" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>
     <g class="m-wow"><ellipse cx="49" cy="50" rx="3.5" ry="4.5" fill="#2C2C2A"/></g>
     <g class="f404"><rect x="20" y="21" width="56" height="22" rx="11" fill="#fff"/><text x="48" y="38.5" text-anchor="middle" font-family="Montserrat,system-ui,sans-serif" font-size="19" font-weight="900" fill="#7A1240" letter-spacing="1">404</text></g>
     <g class="f-load"><circle cx="48" cy="32" r="13" fill="#fff"/><circle cx="48" cy="32" r="8.5" fill="none" stroke="#FFD1E6" stroke-width="3.5"/><path class="spinner" d="M48 23.5 A8.5 8.5 0 0 1 56.5 32" fill="none" stroke="#7A1240" stroke-width="3.5" stroke-linecap="round"/><path d="M44 51 H54" stroke="#2C2C2A" stroke-width="2.6" stroke-linecap="round"/></g>
     <g class="m-sad"><path d="M44 52 Q49 47 54 52" stroke="#2C2C2A" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M72 44 q3 6 0 9 q-3 -3 0 -9" fill="#60A5FA"/></g>
   </g>
+  <g class="zzz" font-family="Montserrat,system-ui,sans-serif" font-weight="900" fill="#7A1240"><text class="z1" x="76" y="16" font-size="12">z</text><text class="z2" x="84" y="6" font-size="9">z</text></g>
 </svg></div></div>
 
   <main id="app"><div class="card"><h1>SEO Daily: a daily technical SEO quiz</h1>
@@ -1481,6 +1493,9 @@ const LINES={
   done_low:["{score}/10, {name}. Let's call it a core update and move on.","{score}/10. Rough one, {name}. Tomorrow's a fresh crawl.","{score}/10, {name}. That's not a score, it's a data point. Tomorrow we get a better one."],
   doneToday:["Done for today, {name}. Go do some real SEO. Or check rankings for 40 minutes. Your call.","That's today's quiz done, {name}. Practice mode is open if you're feeling keen."],
   idle:["I'm just going to stand here quietly. Like a ranking in its first week.","Psst, {name}. There's news in the side column. Someone at Google said something again.","If anyone asks, I'm doing a content audit.","{name}, have you tried turning the H1 off and on again?","I asked for a raise. They gave me a meta description.","I've been on this page so long I'm basically a layout shift.","I'm not idle. I'm waiting for Search Console to update. Same thing."],
+  coffee:["Coffee number four. Don't tell anyone.","This mug says 'World's okayest mascot'.","I don't even drink coffee. I just like holding it.","Quick coffee break. I've earned it. I haven't done anything, but still."],
+  wake:["I wasn't asleep. I was rendering.","I'm up. I'm up. Was there a core update?","Sorry, {name}. I was waiting for Search Console to load and drifted off.","Wasn't sleeping. Resting my crawl budget."],
+  dizzy:["Okay, okay. I can see three of you now.","Stop. My eyes are doing a redirect loop.","Please. I'm a mascot, not a fidget spinner."],
   poke:["Hey! I'm not a button, {name}.","Please don't poke the mascot. It's in the brand guidelines.","Ow. That's going in my performance review, {name}.","Poke me again and I'm adding a noindex to your profile."]
 };
 /* Test only: your edited lines (saved in this browser) replace the originals */
@@ -1507,7 +1522,7 @@ function buddySay(kind,vars={},anim){
   const t=el.querySelector("#buddyText"); t.textContent="";
   // bold the player's name (set safely as text nodes)
   text.split(name).forEach((part,i,arr)=>{ t.appendChild(document.createTextNode(part)); if(i<arr.length-1){ const b=document.createElement("b"); b.textContent=name; t.appendChild(b); } });
-  el.classList.remove("jump","sad","party","wave"); if(kind!=="checking") el.classList.remove("loading"); void el.offsetWidth;
+  el.classList.remove("jump","sad","party","wave","sleep"); if(kind!=="checking") el.classList.remove("loading"); void el.offsetWidth;
   if(anim) el.classList.add(anim);
   el.classList.add("talking");
   clearTimeout(buddyTimer);
@@ -1575,6 +1590,41 @@ function buddyZoomies(done){
   };
   zoomRAF=requestAnimationFrame(step);
 }
+/* Googly eyes follow the mouse; after a few still seconds they drift back to staring into the middle distance. */
+const PUPILS=[...BUDDY.querySelectorAll(".pupil")], EYES=[[37,32,40,33],[61,31,63,32]];
+let lookRAF=0, lookRest=null, lastActive=Date.now();
+function buddyLookAt(mx,my){
+  const svg=BUDDY.querySelector(".bot svg"), r=svg.getBoundingClientRect(); if(!r.width) return;
+  const k=r.width/96, flip=BUDDY.classList.contains("face-left");
+  PUPILS.forEach((p,i)=>{ const [ex,ey]=EYES[i], sx=r.left+(flip?96-ex:ex)*k, sy=r.top+ey*k;
+    let dx=(mx-sx)/k, dy=(my-sy)/k; if(flip) dx=-dx; const d=Math.hypot(dx,dy)||1, m=Math.min(5,d/10);
+    p.setAttribute("cx",(ex+dx/d*m).toFixed(1)); p.setAttribute("cy",(ey+dy/d*m).toFixed(1)); });
+}
+function buddyLookRest(){ PUPILS.forEach((p,i)=>{ p.setAttribute("cx",EYES[i][2]); p.setAttribute("cy",EYES[i][3]); }); }
+function buddyLookDown(){ PUPILS.forEach((p,i)=>{ p.setAttribute("cx",EYES[i][0]-3.5); p.setAttribute("cy",EYES[i][1]+4); }); }
+/* Dozes off after 45 seconds with no mouse, keys, scrolling or taps on the dashboard. */
+function buddyActive(){
+  lastActive=Date.now();
+  if(BUDDY.classList.contains("sleep")){ BUDDY.classList.remove("sleep"); buddyLookRest(); buddySay("wake",{}, "jump"); }
+}
+document.addEventListener("mousemove",e=>{ buddyActive(); if(lookRAF||!buddyOn()) return;
+  lookRAF=requestAnimationFrame(()=>{ lookRAF=0; if(!BUDDY.classList.contains("dizzy")&&!BUDDY.classList.contains("coffee")) buddyLookAt(e.clientX,e.clientY); });
+  clearTimeout(lookRest); lookRest=setTimeout(()=>{ if(!BUDDY.classList.contains("coffee")) buddyLookRest(); },4000); },{passive:true});
+["keydown","scroll","touchstart","pointerdown"].forEach(t=>document.addEventListener(t,buddyActive,{passive:true}));
+setInterval(()=>{ const el=BUDDY;
+  if(VIEW!=="home"||document.hidden||!buddyOn()||ksoAway||el.classList.contains("sleep")||el.classList.contains("walking")||el.classList.contains("crawler")||zoomRAF!==null) return;
+  if(Date.now()-lastActive>45000){ clearTimeout(buddyTimer); el.classList.remove("talking","wave","jump","party","coffee"); el.classList.add("sleep"); }
+},5000);
+let coffeeTimer=null;
+function buddyCoffee(){ const el=buddyEl(); if(!el||!buddyOn()) return; el.classList.add("coffee"); buddyLookDown(); buddySay("coffee");
+  clearTimeout(coffeeTimer); coffeeTimer=setTimeout(()=>{ el.classList.remove("coffee"); buddyLookRest(); },8000); }
+let pokes=[];
+function buddyPoke(){
+  const now=Date.now(); pokes=pokes.filter(t=>now-t<4000); pokes.push(now);
+  if(pokes.length<3){ buddySay("poke",{}, "jump"); return; }
+  pokes=[]; const el=buddyEl(); el.classList.remove("coffee"); el.classList.add("dizzy"); buddySay("dizzy");
+  setTimeout(()=>{ el.classList.remove("dizzy"); buddyLookRest(); },2600);
+}
 let ksoAway=0;
 function buddyQuit(){
   const el=buddyEl(); if(!el||!buddyOn()) return false;
@@ -1595,11 +1645,11 @@ function buddyScene(scene){
   el.classList.toggle("peek", scene==="quiz" || window.innerWidth<=760);
   clearInterval(buddyIdle);
   if(scene!=="home"){ buddyHome(); return; }
-  buddyIdle=setInterval(()=>{ if(document.hidden||VIEW!=="home") return; const r=Math.random(); if(r<.18) buddyCrawl(); else if(r<.6) buddyStroll(); else buddySay("idle"); }, 16000);
+  buddyIdle=setInterval(()=>{ if(document.hidden||VIEW!=="home") return; const r=Math.random(); if(BUDDY.classList.contains("sleep")) return; if(r<.16) buddyCrawl(); else if(r<.45) buddyStroll(); else if(r<.62) buddyCoffee(); else buddySay("idle"); }, 16000);
 }
 (function initBuddy(){
   const el=buddyEl(); if(!el) return;
-  document.getElementById("buddyBot").onclick=()=>buddySay("poke",{}, "jump");
+  document.getElementById("buddyBot").onclick=buddyPoke;
   document.getElementById("buddyShh").onclick=e=>{ e.stopPropagation(); el.classList.remove("talking"); };
   const tg=document.getElementById("buddyToggle");
   const sync=()=>{ tg.classList.toggle("on",buddyOn()); el.classList.toggle("off",!buddyOn()); };
@@ -1615,10 +1665,11 @@ const KS_GROUPS=[
   ["Right answers",[["correct","Right answer","jump"],["zoom","Right answer + DVD-style bounce round the screen (about 1 in 4)","zoom"],["corner","Only if the bounce hits a corner exactly","party"],["crawl","Grows 8 legs (random, dashboard or right answer)","crawl"],["streak3","Every 3 right in a row","party"]]],
   ["Rare: K-SO quits (once, on someone's first quiz)",[["leave","He says this, then hops off the screen","quit"],["back","Rolls back in after sitting out a question","back"]]],
   ["Wrong answers (404 face)",[["wrong1","1st wrong answer in the quiz","sad",1],["wrong2","2nd or 3rd wrong answer","sad",3],["wrong3","4th wrong answer or more","sad",5]]],
-  ["Results",[["done_great","Score 8 to 10","party"],["done_ok","Score 5 to 7","jump"],["done_low","Score 0 to 4","sad"]]]
+  ["Results",[["done_great","Score 8 to 10","party"],["done_ok","Score 5 to 7","jump"],["done_low","Score 0 to 4","sad"]]],
+  ["Being silly",[["coffee","Idle on the dashboard: has a coffee","coffee"],["wake","Woken up after dozing off (45 seconds with no mouse, keys or taps)","wake"],["dizzy","Poked 3 times in a row","dizzy"]]]
 ];
-const KS_ANIMS=[["Wave","wave"],["Happy jump","jump"],["Party spin","party"],["404 face","sad"],["Loading face","loading"],["8 legs + walk","crawl"],["Walk","stroll"],["DVD bounce","zoom"],["Quit and come back","quit"],["Back to normal","reset"]];
-function ksReset(){ const el=buddyEl(); buddyZoomStop(); clearTimeout(crawlTimer); ksoAway=0; el.classList.remove("jump","sad","party","wave","loading","crawler","walking","talking","leaving","gone","rollin"); buddyHome(); }
+const KS_ANIMS=[["Wave","wave"],["Happy jump","jump"],["Party spin","party"],["404 face","sad"],["Loading face","loading"],["8 legs + walk","crawl"],["Walk","stroll"],["DVD bounce","zoom"],["Quit and come back","quit"],["Coffee","coffee"],["Fall asleep","sleep"],["Dizzy","dizzy"],["Back to normal","reset"]];
+function ksReset(){ const el=buddyEl(); buddyZoomStop(); clearTimeout(crawlTimer); ksoAway=0; el.classList.remove("jump","sad","party","wave","loading","crawler","walking","talking","leaving","gone","rollin","coffee","sleep","dizzy"); buddyLookRest(); buddyHome(); }
 function ksAnim(a,text,vars){
   const el=buddyEl(); vars=Object.assign({score:8,wrong:3,letter:"B"},vars||{});
   if(text) vars.__text=text;
@@ -1628,6 +1679,10 @@ function ksAnim(a,text,vars){
   if(a==="loading"){ el.classList.add("loading"); buddySay("checking",vars); return; }
   if(a==="crawl"){ el.classList.add("crawler"); buddySay("crawl",vars); buddyStroll(); clearTimeout(crawlTimer); crawlTimer=setTimeout(()=>el.classList.remove("crawler"),9000); return; }
   if(a==="stroll"){ buddyStroll(); return; }
+  if(a==="coffee"){ el.classList.add("coffee"); buddyLookDown(); buddySay("coffee",vars); clearTimeout(coffeeTimer); coffeeTimer=setTimeout(()=>{ el.classList.remove("coffee"); buddyLookRest(); },8000); return; }
+  if(a==="sleep"){ el.classList.add("sleep"); lastActive=Date.now()+4000; return; }
+  if(a==="wake"){ buddySay("wake",vars,"jump"); return; }
+  if(a==="dizzy"){ el.classList.add("dizzy"); buddySay("dizzy",vars); setTimeout(()=>{ el.classList.remove("dizzy"); buddyLookRest(); },2600); return; }
   if(a==="quit"||a==="back"){ ksoAway=0; el.classList.remove("leaving","gone","rollin");
     if(a==="back"){ el.classList.add("gone"); ksoAway=1; buddyBack(); return; }
     buddyQuit(); setTimeout(()=>{ if(ksoAway) buddyBack(); },6000); return; }
