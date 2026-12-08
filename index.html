@@ -205,6 +205,8 @@ input:focus,select:focus{outline:none;border-color:var(--accent)!important;box-s
 .stat b{font-size:34px;font-weight:900;letter-spacing:-.04em}
 .stat:nth-child(1) b{color:var(--gold-text)} .stat:nth-child(3) b{color:var(--accent-text)} .stat:nth-child(4) b{color:var(--good-text)}
 .stat small{color:var(--muted);font-weight:700;opacity:1}
+.leave-line{margin:0 0 16px}
+.leave-line button{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--accent-text);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:560px){.stat:nth-child(2){border-right:0}.stat:nth-child(3){padding-left:2px;margin-top:14px}.stat:nth-child(4){margin-top:14px}}
 .label{font-weight:800}
 .news-col{background:transparent;border:0;border-left:1px solid var(--line);border-top:0;border-radius:0;padding:0 0 0 22px}
@@ -948,14 +950,19 @@ function home(){
   const d = ensureDaily(), k = d.date;
   const {r,n} = rankOf(S.xp);
   const pct = n ? Math.round((S.xp-r[0])/(n[0]-r[0])*100) : 100;
-  const streakLive = S.lastDaily===k || S.lastDaily===addDays(k,-1) ? S.streak : 0;
+  const onLeave = !!S.leave;
+  const streakLive = onLeave || S.lastDaily===k || S.lastDaily===addDays(k,-1) ? S.streak : 0;
   const days = []; for(let i=6;i>=0;i--){ const dk=addDays(k,-i); const sc=S.history[dk]; days.push(`<div class="day"><i class="${sc!=null?'on':''} ${i===0?'today':''}">${sc!=null?sc:''}</i>${["S","M","T","W","T","F","S"][new Date(dk+"T12:00").getDay()]}</div>`); }
   const cats = Object.keys(CATS).map(c=>({c,a:catAcc(c),t:(S.cat[c]||[0,0])[1]}));
   const tried = cats.filter(x=>x.t>0).sort((a,b)=>a.a-b.a);
   const weakest = tried.length && tried[0].a<1 ? CATS[tried[0].c] : null;
   const reviewCount = Object.keys(S.missed).map(Number).filter(i=>inLevel(i)).length;
 
-  const todayBlock = d.done && d.elsewhere ? `
+  const todayBlock = onLeave ? `
+    <div class="label">On leave · streak frozen</div>
+    <h1>Enjoy your time off 🧊</h1>
+    <p class="note">Your ${S.streak}-day streak has been frozen since ${new Date(S.leave.since+"T12:00").toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"short"})}. Daily quizzes are paused while you're away${d.done?" (today's is already done)":""}. Practice still works.</p>
+    <button class="btn" onclick="setLeave(false)">I'm back: unfreeze my streak</button>` : d.done && d.elsewhere ? `
     <div class="label">Today's challenge · complete</div>
     <h1>Done on another device</h1>
     <p class="note">You finished today's quiz on another device. New questions in <span id="cd"></span></p>` : d.done ? `
@@ -974,11 +981,13 @@ function home(){
   app.innerHTML = `<div class="home-grid"><div>
     <div class="card hero">${todayBlock}</div>
     <div class="stats">
-      <div class="stat"><b>${streakLive}🔥</b><small>Day streak</small></div>
+      <div class="stat"><b>${streakLive}${onLeave?"🧊":"🔥"}</b><small>${onLeave?"Streak frozen":"Day streak"}</small></div>
       <div class="stat"><b>${S.bestStreak}</b><small>Best streak</small></div>
       <div class="stat"><b>${S.xp}</b><small>Total XP</small></div>
       <div class="stat"><b>${reviewCount}</b><small>To review</small></div>
     </div>
+${onLeave?"":`    <p class="note leave-line">Going on leave? <button type="button" onclick="setLeave(true)">Freeze my streak 🧊</button> It stays frozen until you come back.</p>
+`}
 ${TEST?"":`    <div class="card" style="margin-bottom:16px">
       <div class="row" style="justify-content:space-between;margin-bottom:10px"><div class="label" style="margin:0">Team leaderboard</div><span class="meta" style="font-size:11px" id="board-live"></span></div>
       <div class="board-tabs">${[["today","Today"],["week","This week"],["xp","All-time XP"],["streak","Streaks"]].map(([k,l])=>`<button class="${BOARD_TAB===k?"on":""}" onclick="setTab('${k}')">${l}</button>`).join("")}</div>
@@ -1021,7 +1030,22 @@ function tick(){ clearInterval(cdTimer); const f=()=>{ const el=$("#cd"); if(!el
 /* ---------- Quiz engine ---------- */
 let RUN = null; // {mode, ids, answers, salt}
 let PROMOTED = null; // level key just promoted to (shown on the results screen)
-function startDaily(){ const d=ensureDaily(); RUN={mode:"daily",ids:d.ids,answers:d.answers,salt:d.date}; question(); }
+/* Leave: freezes the streak (any time, before or after the day's quiz). Coming back picks the streak up again,
+   so the next daily adds to it. The leaderboard shows 🧊 for anyone on leave. */
+function setLeave(on){
+  const k=dateKey(), y=addDays(k,-1);
+  if(on){
+    if(S.leave) return;
+    if(!(S.lastDaily===k || S.lastDaily===y)) S.streak=0;   // a streak that had already lapsed stays lapsed
+    S.leave={since:k};
+  } else {
+    if(!S.leave) return;
+    if(S.streak>0 && S.lastDaily && S.lastDaily<y) S.lastDaily=y;   // carry on as if the last daily was yesterday
+    S.leave=null;
+  }
+  save(); pushScore(); home();
+}
+function startDaily(){ if(S.leave) return home(); const d=ensureDaily(); RUN={mode:"daily",ids:d.ids,answers:d.answers,salt:d.date}; question(); }
 function startPractice(){
   const sel=$("#pcat").value, r=rng("p"+Date.now()+Math.random());
   let pool=BANK.map((_,i)=>i).filter(i=>inLevel(i));
@@ -1147,7 +1171,7 @@ function newId(){ const a=new Uint8Array(12); try{ crypto.getRandomValues(a); }c
 function pushScore(){
   if(TEST) return;
   if(!SHEET_URL||!S.pid||!S.name||!SEASON_SEEN) return;
-  const row={board:TEST?"test":"", id:S.pid, name:S.name, xp:S.xp, streak:S.streak, bestStreak:S.bestStreak, lastDaily:S.lastDaily||"", recent:recentHistory(), season:S.season||"", level:S.level||""};
+  const row={board:TEST?"test":"", id:S.pid, name:S.name, xp:S.xp, streak:S.streak, bestStreak:S.bestStreak, lastDaily:S.lastDaily||"", recent:recentHistory(), season:S.season||"", level:S.level||"", leave:S.leave?S.leave.since:""};
   const sig=JSON.stringify(row); if(sig===lastPushed) return; lastPushed=sig;
   writeChain=writeChain.then(()=>fetch(SHEET_URL,{method:"POST",body:sig})).then(r=>r.json().catch(()=>({}))).then(j=>{ if(j&&j.ok===false) lastPushed=""; return loadBoard(); }).catch(()=>{ lastPushed=""; });
 }
@@ -1191,10 +1215,11 @@ function boardRows(){
   const today=dateKey(), yest=addDays(today,-1), ws=weekStartKey(today);
   return BOARD.map(r=>{
     const recent=(r.recent&&typeof r.recent==="object")?r.recent:{};
-    const live=(r.lastDaily===today||r.lastDaily===yest)?num(r.streak,5000):0;
+    const frozen=/^\d{4}-\d{2}-\d{2}$/.test(r.leave||"");
+    const live=(frozen||r.lastDaily===today||r.lastDaily===yest)?num(r.streak,5000):0;
     let week=0; for(const [d,v] of Object.entries(recent)) if(d>=ws&&d<=today) week+=num(v,DAILY_MAX);
     const val={today:recent[today]!=null?num(recent[today],DAILY_MAX):null, week, xp:num(r.xp), streak:live}[BOARD_TAB];
-    return {id:rowKey(r), me:isMine(r), name:String(r.name||"").slice(0,30), val, xp:num(r.xp), level:LEVELS[r.level]?r.level:""};
+    return {id:rowKey(r), me:isMine(r), name:String(r.name||"").slice(0,30), val, xp:num(r.xp), level:LEVELS[r.level]?r.level:"", frozen};
   }).filter(r=>r.val!==null && r.val>0).sort((a,b)=>b.val-a.val||b.xp-a.xp).slice(0,25);
 }
 function renderBoard(){
@@ -1220,7 +1245,8 @@ function renderBoard(){
       const nm=document.createElement("span"); nm.className="nm"; nm.textContent=r.name||"Player";
       if(r.level){ const lv=document.createElement("small"); lv.textContent=LEVELS[r.level].label.replace(/ SEO Specialist$/,"").replace(/-level$/,""); lv.title=LEVELS[r.level].label; nm.appendChild(lv); }
       if(me){ const y=document.createElement("small"); y.textContent="you"; nm.appendChild(y); }
-      const val=document.createElement("span"); val.className="val"; val.textContent=r.val+unit;
+      if(r.frozen){ const f=document.createElement("small"); f.textContent="🧊 on leave"; f.title="Streak frozen while on leave"; nm.appendChild(f); }
+      const val=document.createElement("span"); val.className="val"; val.textContent=r.val+(BOARD_TAB==="streak"&&r.frozen?" 🧊":unit);
       row.append(pos,av,nm,val); list.appendChild(row);
     });
     el.appendChild(list);

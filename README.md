@@ -13,8 +13,7 @@ A daily technical SEO quiz for the team: 10 questions a day, an SEO news feed, s
 - Each daily set is 7 questions at your level (10 XP each) and 3 stretch questions from the level above (20 XP each): 130 XP max for everyone, every day.
 - Practice gives no XP.
 - Promotion: average 8/10 or better over your last 10 dailies moves you up a level. You can't move down within a season.
-- **On leave:** "Freeze my streak 🧊" on the dashboard (any time, before or after that day's quiz) freezes the streak and pauses daily quizzes. "I'm back" unfreezes it, and the next daily adds to the streak as normal. The leaderboard shows 🧊 next to anyone on leave. *(Test copy only for now.)*
-
+- **On leave:** "Freeze my streak 🧊" on the dashboard (any time, before or after that day's quiz) freezes the streak and pauses daily quizzes. "I'm back" unfreezes it, and the next daily adds to the streak as normal. The leaderboard shows 🧊 next to anyone on leave.
 ## Playing on more than one device
 
 On the name screen, under **Play on more than one device**, each player sees a private player code. Copy it, open the quiz on the other device, paste it in and press **Link**. That device then plays as the same player, with the same XP, streak and level. Treat the code like a password: anyone with it can play as you.
