@@ -296,21 +296,24 @@ input#nm{border-radius:4px!important;background:transparent!important}
 #buddy .flame{transform-box:fill-box;transform-origin:50% 0;animation:flick .11s ease-in-out infinite alternate}
 #buddy .smoke{display:none}#buddy.nofuel .flames{display:none}#buddy.nofuel .smoke{display:inline}
 #buddy .smoke circle{transform-box:fill-box;transform-origin:50% 50%;animation:puff .9s ease-out infinite}#buddy .smoke circle:nth-child(n+3){animation-delay:.45s}
-#buddy.jetin .bot{animation:ksJet 4.4s linear 1 forwards!important}
+#buddy.jetin .bot{animation:ksJet 3.6s linear 1 forwards!important}
+#buddy.fallen .bot{transform:translateY(-32px) rotate(-90deg);animation:none!important}
+#buddy.jet .shadow{display:none}
+#buddy.getup .bot{animation:ksGetUp .9s ease-out 1 forwards!important}
+@keyframes ksGetUp{0%{transform:translateY(-32px) rotate(-90deg)}35%{transform:translateY(-34px) rotate(-68deg)}75%{transform:rotate(6deg)}100%{transform:none}}
 @keyframes flick{from{transform:scaleY(.7)}to{transform:scaleY(1.2)}}
 @keyframes puff{0%{opacity:.85;transform:translateY(0) scale(.6)}100%{opacity:0;transform:translateY(-12px) scale(1.5)}}
 @keyframes ksJet{
   0%{transform:translate(-130vw,-150px) rotate(12deg);animation-timing-function:cubic-bezier(.15,.9,.3,1)}
-  14%{transform:translate(-88vw,-165px) rotate(4deg);animation-timing-function:linear}
-  26%{transform:translate(-82vw,-158px) rotate(12deg);animation-timing-function:cubic-bezier(.15,.9,.3,1)}
-  40%{transform:translate(-44vw,-176px) rotate(4deg);animation-timing-function:linear}
-  52%{transform:translate(-38vw,-168px) rotate(12deg);animation-timing-function:cubic-bezier(.15,.9,.3,1)}
-  64%{transform:translate(-5vw,-186px) rotate(2deg);animation-timing-function:ease-out}
-  70%{transform:translate(-3vw,-190px) rotate(-8deg);animation-timing-function:ease-in-out}
-  76%{transform:translate(-2vw,-187px) rotate(-16deg);animation-timing-function:cubic-bezier(.55,0,.95,.45)}
-  90%{transform:translate(0,0) rotate(-6deg);animation-timing-function:ease-out}
-  95%{transform:translate(0,-12px) rotate(5deg);animation-timing-function:ease-in}
-  100%{transform:none}}
+  16%{transform:translate(-88vw,-165px) rotate(4deg);animation-timing-function:linear}
+  28%{transform:translate(-82vw,-158px) rotate(12deg);animation-timing-function:cubic-bezier(.15,.9,.3,1)}
+  44%{transform:translate(-44vw,-176px) rotate(4deg);animation-timing-function:linear}
+  56%{transform:translate(-38vw,-168px) rotate(12deg);animation-timing-function:cubic-bezier(.15,.9,.3,1)}
+  70%{transform:translate(-4vw,-186px) rotate(2deg);animation-timing-function:ease-out}
+  76%{transform:translate(-2vw,-192px) rotate(-6deg);animation-timing-function:cubic-bezier(.55,0,1,.45)}
+  92%{transform:translate(0,-30px) rotate(-78deg);animation-timing-function:ease-out}
+  96%{transform:translate(0,-38px) rotate(-93deg);animation-timing-function:ease-in}
+  100%{transform:translateY(-32px) rotate(-90deg)}}
 @keyframes ksLeave{0%{transform:none}12%{transform:translate(14px,-16px)}100%{transform:translateX(-130vw)}}
 @keyframes ksRoll{0%{transform:translateX(-130vw) rotate(-720deg)}80%{transform:translateX(8px) rotate(8deg)}92%{transform:translateX(-3px) rotate(-3deg)}100%{transform:none}}
 #buddy.docked{position:absolute;left:30px!important;right:auto!important;bottom:auto;top:170px;width:110px;transition:none}
@@ -1614,16 +1617,9 @@ function buddyZoomies(done){
   };
   zoomRAF=requestAnimationFrame(step);
 }
-/* Googly eyes follow the mouse; after a few still seconds they drift back to staring into the middle distance. */
+/* Pupils: resting position, plus looking down at his coffee */
 const PUPILS=[...BUDDY.querySelectorAll(".pupil")], EYES=[[37,32,40,33],[61,31,63,32]];
-let lookRAF=0, lookRest=null, lastActive=Date.now();
-function buddyLookAt(mx,my){
-  const svg=BUDDY.querySelector(".bot svg"), r=svg.getBoundingClientRect(); if(!r.width) return;
-  const k=r.width/96, flip=BUDDY.classList.contains("face-left");
-  PUPILS.forEach((p,i)=>{ const [ex,ey]=EYES[i], sx=r.left+(flip?96-ex:ex)*k, sy=r.top+ey*k;
-    let dx=(mx-sx)/k, dy=(my-sy)/k; if(flip) dx=-dx; const d=Math.hypot(dx,dy)||1, m=Math.min(5,d/10);
-    p.setAttribute("cx",(ex+dx/d*m).toFixed(1)); p.setAttribute("cy",(ey+dy/d*m).toFixed(1)); });
-}
+let lastActive=Date.now();
 function buddyLookRest(){ PUPILS.forEach((p,i)=>{ p.setAttribute("cx",EYES[i][2]); p.setAttribute("cy",EYES[i][3]); }); }
 function buddyLookDown(){ PUPILS.forEach((p,i)=>{ p.setAttribute("cx",EYES[i][0]-3.5); p.setAttribute("cy",EYES[i][1]+4); }); }
 /* Dozes off after 45 seconds with no mouse, keys, scrolling or taps on the dashboard. */
@@ -1631,10 +1627,7 @@ function buddyActive(){
   lastActive=Date.now();
   if(BUDDY.classList.contains("sleep")){ BUDDY.classList.remove("sleep"); buddyLookRest(); buddySay("wake",{}, "jump"); }
 }
-document.addEventListener("mousemove",e=>{ buddyActive(); if(lookRAF||!buddyOn()) return;
-  lookRAF=requestAnimationFrame(()=>{ lookRAF=0; if(!BUDDY.classList.contains("dizzy")&&!BUDDY.classList.contains("coffee")) buddyLookAt(e.clientX,e.clientY); });
-  clearTimeout(lookRest); lookRest=setTimeout(()=>{ if(!BUDDY.classList.contains("coffee")) buddyLookRest(); },4000); },{passive:true});
-["keydown","scroll","touchstart","pointerdown"].forEach(t=>document.addEventListener(t,buddyActive,{passive:true}));
+["mousemove","keydown","scroll","touchstart","pointerdown"].forEach(t=>document.addEventListener(t,buddyActive,{passive:true}));
 setInterval(()=>{ const el=BUDDY;
   if(VIEW!=="home"||document.hidden||!buddyOn()||ksoAway||el.classList.contains("sleep")||el.classList.contains("walking")||el.classList.contains("crawler")||zoomRAF!==null) return;
   if(Date.now()-lastActive>45000){ clearTimeout(buddyTimer); el.classList.remove("talking","wave","jump","party","coffee"); el.classList.add("sleep"); }
@@ -1662,12 +1655,16 @@ let backTimers=[];
 function buddyBack(){
   const el=buddyEl(); backTimers.forEach(clearTimeout); ksoAway=3;
   el.classList.remove("leaving","gone","talking","nofuel"); el.classList.add("jet","jetin");
-  const T=matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 4400;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){ el.classList.remove("jet","jetin"); ksoAway=0; buddySay("back"); backTimers=[setTimeout(()=>buddySay("back2"),3000)]; return; }
+  const T=3600;
   backTimers=[
-    setTimeout(()=>el.classList.add("nofuel"), T*.66),
-    setTimeout(()=>{ el.classList.remove("jetin"); ksoAway=0; el.classList.add("dizzy"); buddySay("back"); }, T),
-    setTimeout(()=>{ el.classList.remove("dizzy"); buddyLookRest(); }, T+1800),
-    setTimeout(()=>{ el.classList.remove("jet","nofuel"); buddySay("back2",{}, "wave"); }, T+3600)
+    setTimeout(()=>el.classList.add("nofuel"), T*.7),
+    // lands on his side, lies there dazed for a second
+    setTimeout(()=>{ el.classList.remove("jetin"); el.classList.add("fallen","dizzy"); }, T),
+    // gets back up
+    setTimeout(()=>{ el.classList.remove("fallen"); el.classList.add("getup"); }, T+1300),
+    setTimeout(()=>{ el.classList.remove("getup","dizzy"); buddyLookRest(); ksoAway=0; buddySay("back"); }, T+2250),
+    setTimeout(()=>{ el.classList.remove("jet","nofuel"); buddySay("back2",{}, "wave"); }, T+5800)
   ];
 }
 function buddyPicked(letter){ if(ksoAway) return; if(window.innerWidth<=760){ clearTimeout(buddyTimer); buddyEl().classList.remove("talking"); return; } if(Math.random()<.65) buddySay("pick",{letter}); }
@@ -1696,13 +1693,13 @@ const KS_GROUPS=[
   ["Dashboard",[["intro","First visit only","wave"],["greet","Normal hello","wave"],["streak","Hello when on a streak","party"],["doneToday","After finishing today's quiz","wave"],["idle","Random chatter while you wait",null],["poke","When someone clicks him","jump"]]],
   ["During the quiz",[["start","First question","wave"],["pick","Picking an answer (computer only)",null],["checking","Loading face before the answer (about 1 in 3 questions)","loading"],["last","Last question",null]]],
   ["Right answers",[["correct","Right answer","jump"],["zoom","Right answer + DVD-style bounce round the screen (about 1 in 4)","zoom"],["corner","Only if the bounce hits a corner exactly","party"],["crawl","Grows 8 legs (random, dashboard or right answer)","crawl"],["streak3","Every 3 right in a row","party"]]],
-  ["Rare: K-SO quits (once, on someone's first quiz)",[["leave","He says this, then hops off the screen","quit"],["back","Flies back in by jetpack after sitting out a question, runs out of fuel and falls","back"],["back2","Then, once he's dusted himself off","wave"]]],
+  ["Rare: K-SO quits (once, on someone's first quiz)",[["leave","He says this, then hops off the screen","quit"],["back","Flies back in by jetpack after sitting out a question, runs out of fuel, falls over and gets up","back"],["back2","Then, once he's dusted himself off","wave"]]],
   ["Wrong answers (404 face)",[["wrong1","1st wrong answer in the quiz","sad",1],["wrong2","2nd or 3rd wrong answer","sad",3],["wrong3","4th wrong answer or more","sad",5]]],
   ["Results",[["done_great","Score 8 to 10","party"],["done_ok","Score 5 to 7","jump"],["done_low","Score 0 to 4","sad"]]],
   ["Being silly",[["coffee","Idle on the dashboard: has a coffee","coffee"],["wake","Woken up after dozing off (45 seconds with no mouse, keys or taps)","wake"],["dizzy","Poked 3 times in a row","dizzy"]]]
 ];
 const KS_ANIMS=[["Wave","wave"],["Happy jump","jump"],["Party spin","party"],["404 face","sad"],["Loading face","loading"],["8 legs + walk","crawl"],["Walk","stroll"],["DVD bounce","zoom"],["Quit and come back","quit"],["Coffee","coffee"],["Fall asleep","sleep"],["Dizzy","dizzy"],["Back to normal","reset"]];
-function ksReset(){ const el=buddyEl(); buddyZoomStop(); clearTimeout(crawlTimer); ksoAway=0; el.classList.remove("jump","sad","party","wave","loading","crawler","walking","talking","leaving","gone","rollin","coffee","sleep","dizzy","jet","jetin","nofuel"); backTimers.forEach(clearTimeout); buddyLookRest(); buddyHome(); }
+function ksReset(){ const el=buddyEl(); buddyZoomStop(); clearTimeout(crawlTimer); ksoAway=0; el.classList.remove("jump","sad","party","wave","loading","crawler","walking","talking","leaving","gone","rollin","coffee","sleep","dizzy","jet","jetin","nofuel","fallen","getup"); backTimers.forEach(clearTimeout); buddyLookRest(); buddyHome(); }
 function ksAnim(a,text,vars){
   const el=buddyEl(); vars=Object.assign({score:8,wrong:3,letter:"B"},vars||{});
   if(text) vars.__text=text;

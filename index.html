@@ -1560,16 +1560,9 @@ function buddyZoomies(done){
   zoomRAF=requestAnimationFrame(step);
 }
 function buddyPicked(letter){ if(window.innerWidth<=760){ clearTimeout(buddyTimer); buddyEl().classList.remove("talking"); return; } if(Math.random()<.65) buddySay("pick",{letter}); }
-/* Googly eyes follow the mouse; after a few still seconds they drift back to staring into the middle distance. */
+/* Pupils: resting position, plus looking down at his coffee */
 const PUPILS=[...BUDDY.querySelectorAll(".pupil")], EYES=[[37,32,40,33],[61,31,63,32]];
-let lookRAF=0, lookRest=null, lastActive=Date.now();
-function buddyLookAt(mx,my){
-  const svg=BUDDY.querySelector(".bot svg"), r=svg.getBoundingClientRect(); if(!r.width) return;
-  const k=r.width/96, flip=BUDDY.classList.contains("face-left");
-  PUPILS.forEach((p,i)=>{ const [ex,ey]=EYES[i], sx=r.left+(flip?96-ex:ex)*k, sy=r.top+ey*k;
-    let dx=(mx-sx)/k, dy=(my-sy)/k; if(flip) dx=-dx; const d=Math.hypot(dx,dy)||1, m=Math.min(5,d/10);
-    p.setAttribute("cx",(ex+dx/d*m).toFixed(1)); p.setAttribute("cy",(ey+dy/d*m).toFixed(1)); });
-}
+let lastActive=Date.now();
 function buddyLookRest(){ PUPILS.forEach((p,i)=>{ p.setAttribute("cx",EYES[i][2]); p.setAttribute("cy",EYES[i][3]); }); }
 function buddyLookDown(){ PUPILS.forEach((p,i)=>{ p.setAttribute("cx",EYES[i][0]-3.5); p.setAttribute("cy",EYES[i][1]+4); }); }
 /* Dozes off after 45 seconds with no mouse, keys, scrolling or taps on the dashboard. */
@@ -1577,10 +1570,7 @@ function buddyActive(){
   lastActive=Date.now();
   if(BUDDY.classList.contains("sleep")){ BUDDY.classList.remove("sleep"); buddyLookRest(); buddySay("wake",{}, "jump"); }
 }
-document.addEventListener("mousemove",e=>{ buddyActive(); if(lookRAF||!buddyOn()) return;
-  lookRAF=requestAnimationFrame(()=>{ lookRAF=0; if(!BUDDY.classList.contains("dizzy")&&!BUDDY.classList.contains("coffee")) buddyLookAt(e.clientX,e.clientY); });
-  clearTimeout(lookRest); lookRest=setTimeout(()=>{ if(!BUDDY.classList.contains("coffee")) buddyLookRest(); },4000); },{passive:true});
-["keydown","scroll","touchstart","pointerdown"].forEach(t=>document.addEventListener(t,buddyActive,{passive:true}));
+["mousemove","keydown","scroll","touchstart","pointerdown"].forEach(t=>document.addEventListener(t,buddyActive,{passive:true}));
 setInterval(()=>{ const el=BUDDY;
   if(VIEW!=="home"||document.hidden||!buddyOn()||el.classList.contains("sleep")||el.classList.contains("walking")||el.classList.contains("crawler")||zoomRAF!==null) return;
   if(Date.now()-lastActive>45000){ clearTimeout(buddyTimer); el.classList.remove("talking","wave","jump","party","coffee"); el.classList.add("sleep"); }
