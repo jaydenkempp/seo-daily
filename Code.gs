@@ -1,5 +1,5 @@
 /**
- * SEO Daily — team leaderboard backend (v3: live + test boards, private player IDs, score checks).
+ * SEO Daily — team leaderboard backend (v3.1: live + test boards, private player IDs, score checks, leave).
  * Paste this whole file into Extensions → Apps Script in your Google Sheet, save, then
  * Deploy → Manage deployments → ✏️ edit → Version: New version → Deploy.
  * (First time only: Deploy → New deployment → Web app, Execute as: Me, Who has access: Anyone.)
@@ -12,7 +12,7 @@
  * "you" without being able to write as anyone else. Updates are also sanity-checked: XP can't
  * grow faster than one full daily quiz (130 XP) per day, and new players are rate-limited.
  */
-const HEADERS = ['id', 'name', 'xp', 'streak', 'bestStreak', 'lastDaily', 'recent', 'updated', 'level'];
+const HEADERS = ['id', 'name', 'xp', 'streak', 'bestStreak', 'lastDaily', 'recent', 'updated', 'level', 'leave'];
 const DAILY_MAX = 130;        // most XP anyone can earn from one daily quiz (7 x 10 + 3 x 20)
 const LEVELS = ['intern', 'junior', 'mid', 'senior'];
 const MAX_ROWS = 500;         // players per board
@@ -81,7 +81,8 @@ function doGet(e) {
     return {
       pub: pub_(r[0]), name: r[1], xp: num_(r[2], 1e7), streak: num_(r[3], 5000),
       bestStreak: num_(r[4], 5000), lastDaily: r[5], recent: recent,
-      level: LEVELS.indexOf(r[8]) > -1 ? r[8] : ''
+      level: LEVELS.indexOf(r[8]) > -1 ? r[8] : '',
+      leave: isDay_(String(r[9] || '')) ? r[9] : ''   // date the player went on leave (streak frozen), or ''
     };
   });
   return json_({ board: b, season: season_(b), rows: rows });
@@ -107,7 +108,8 @@ function doPost(e) {
   if (seasonDays && best > seasonDays) return json_({ ok: false, error: 'bad streak' });
 
   const row = [id, name, xp, streak, best, lastDaily, JSON.stringify(recent_(d.recent)), new Date().toISOString(),
-               LEVELS.indexOf(String(d.level || '')) > -1 ? String(d.level) : ''];
+               LEVELS.indexOf(String(d.level || '')) > -1 ? String(d.level) : '',
+               isDay_(String(d.leave || '')) && days_(today, String(d.leave)) <= 1 ? String(d.leave) : ''];
 
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);

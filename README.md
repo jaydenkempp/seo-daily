@@ -13,6 +13,7 @@ A daily technical SEO quiz for the team: 10 questions a day, an SEO news feed, s
 - Each daily set is 7 questions at your level (10 XP each) and 3 stretch questions from the level above (20 XP each): 130 XP max for everyone, every day.
 - Practice gives no XP.
 - Promotion: average 8/10 or better over your last 10 dailies moves you up a level. You can't move down within a season.
+- **On leave:** "Freeze my streak 🧊" on the dashboard (any time, before or after that day's quiz) freezes the streak and pauses daily quizzes. "I'm back" unfreezes it, and the next daily adds to the streak as normal. The leaderboard shows 🧊 next to anyone on leave. *(Test copy only for now.)*
 
 ## Playing on more than one device
 
@@ -20,7 +21,7 @@ On the name screen, under **Play on more than one device**, each player sees a p
 
 ## Leaderboard script (`Code.gs`)
 
-The current version is **v3**. It hides player codes from the public leaderboard (it sends a one-way hash instead) and rejects impossible scores (more than 130 XP per day, streaks longer than the season, dates in the future), and limits how fast new players can join.
+The current version is **v3.1** (v3 plus a `leave` column for frozen streaks). It hides player codes from the public leaderboard (it sends a one-way hash instead) and rejects impossible scores (more than 130 XP per day, streaks longer than the season, dates in the future), and limits how fast new players can join.
 
 After any change to `Code.gs`: paste the whole file into the Sheet's **Extensions → Apps Script**, save, then **Deploy → Manage deployments → ✏️ edit → Version: New version → Deploy**. The web app URL stays the same, so `SHEET_URL` doesn't change.
 
