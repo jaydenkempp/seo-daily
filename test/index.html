@@ -324,7 +324,11 @@ input#nm{border-radius:4px!important;background:transparent!important}
 #buddy.sad .m-happy{display:none}#buddy.sad .m-sad{display:inline}
 #buddy.sad .blob{animation:deflate 1.6s ease-in-out 1 forwards}
 .checking{margin-top:16px;padding-top:14px;font-size:14.5px;font-weight:700;color:var(--muted)}
-#buddy.wave .arm-r{animation:wave .45s ease-in-out 4}
+#buddy .arm-wave{opacity:0}#buddy .forearm{transform-origin:79px 63px;transform-box:view-box}
+#buddy.wave .arm-r{animation:waveHide 1.9s linear 1 forwards}
+#buddy.wave .arm-wave{animation:waveShow 1.9s linear 1 forwards}
+#buddy.wave .forearm{animation:waggle .38s ease-in-out 5 alternate}
+#buddy.crawler .arm-wave{display:none}
 #buddy.wave .arm-l{animation:none}
 #buddy.walking .bot{animation:hop .55s ease-in-out infinite}
 #buddy.walking .blob{animation:hopsquish .55s ease-in-out infinite}
@@ -345,7 +349,9 @@ input#nm{border-radius:4px!important;background:transparent!important}
 @keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
 @keyframes hopsquish{0%,100%{transform:scale(1.06,.94)}50%{transform:scale(.97,1.04)}}
 @keyframes deflate{0%{transform:scale(1,1)}30%{transform:scale(1.04,.9)}100%{transform:scale(1.02,.94)}}
-@keyframes wave{0%,100%{transform:rotate(-80deg)}50%{transform:rotate(-105deg)}}
+@keyframes waveShow{0%,96%{opacity:1}100%{opacity:0}}
+@keyframes waveHide{0%,96%{opacity:0}100%{opacity:1}}
+@keyframes waggle{from{transform:rotate(-4deg)}to{transform:rotate(20deg)}}
 @keyframes step{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @keyframes jump{0%,100%{transform:translateY(0) scale(1)}30%{transform:translateY(-34px) scale(1.05,.95)}60%{transform:translateY(0) scale(1.08,.9)}}
 @keyframes wobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
@@ -400,6 +406,7 @@ document.documentElement.dataset.mode=m; if(A[t.accent]) document.documentElemen
     <path d="M57 8.5 Q67 11 72 19" stroke="#fff" stroke-width="2" opacity=".45" fill="none" stroke-linecap="round"/>
     <g class="arm-l"><path d="M39 70 Q30.5 84 24 98" stroke="#2B3A67" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="24" cy="101.5" r="4.6" fill="#fff" stroke="#2C2C2A" stroke-width="1.2"/></g>
     <g class="arm-r"><path d="M57 70 Q65.5 84 72 98" stroke="#2B3A67" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="72" cy="101.5" r="4.6" fill="#fff" stroke="#2C2C2A" stroke-width="1.2"/></g>
+    <g class="arm-wave"><path d="M57 70 L79 63" stroke="#2B3A67" stroke-width="5" fill="none" stroke-linecap="round"/><g class="forearm"><path d="M79 63 L83 41" stroke="#2B3A67" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="83.5" cy="37" r="4.6" fill="#fff" stroke="#2C2C2A" stroke-width="1.2"/></g></g>
     <g class="eyes"><g class="eye"><circle cx="37" cy="32" r="11" fill="#fff" stroke="#2C2C2A" stroke-width="1.2"/><circle cx="40" cy="33" r="3.6" fill="#111"/></g>
     <g class="eye"><circle cx="61" cy="31" r="10" fill="#fff" stroke="#2C2C2A" stroke-width="1.2"/><circle cx="63" cy="32" r="3.4" fill="#111"/></g>
     <path d="M28 17 Q34 14 40 17 M55 16 Q61 13 67 17" stroke="#2C2C2A" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>
