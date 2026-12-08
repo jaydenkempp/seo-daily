@@ -292,30 +292,9 @@ input#nm{border-radius:4px!important;background:transparent!important}
 #buddy.leaving{animation:ksLeave 1.6s ease-in forwards}
 #buddy.leaving .bot{animation:hop .4s ease-in-out infinite!important}
 #buddy.gone{visibility:hidden}
-#buddy .jetpack{display:none}#buddy.jet .jetpack{display:inline}
-#buddy .flame{transform-box:fill-box;transform-origin:50% 0;animation:flick .11s ease-in-out infinite alternate}
-#buddy .smoke{display:none}#buddy.nofuel .flames{display:none}#buddy.nofuel .smoke{display:inline}
-#buddy .smoke circle{transform-box:fill-box;transform-origin:50% 50%;animation:puff .9s ease-out infinite}#buddy .smoke circle:nth-child(n+3){animation-delay:.45s}
-#buddy.jetin .bot{animation:ksJet 3.6s linear 1 forwards!important}
-#buddy.fallen .bot{transform:translateY(-32px) rotate(-90deg);animation:none!important}
-#buddy.jet .shadow{display:none}
-#buddy.getup .bot{animation:ksGetUp .9s ease-out 1 forwards!important}
-@keyframes ksGetUp{0%{transform:translateY(-32px) rotate(-90deg)}35%{transform:translateY(-34px) rotate(-68deg)}75%{transform:rotate(6deg)}100%{transform:none}}
-@keyframes flick{from{transform:scaleY(.7)}to{transform:scaleY(1.2)}}
-@keyframes puff{0%{opacity:.85;transform:translateY(0) scale(.6)}100%{opacity:0;transform:translateY(-12px) scale(1.5)}}
-@keyframes ksJet{
-  0%{transform:translate(-130vw,-150px) rotate(12deg);animation-timing-function:cubic-bezier(.15,.9,.3,1)}
-  16%{transform:translate(-88vw,-165px) rotate(4deg);animation-timing-function:linear}
-  28%{transform:translate(-82vw,-158px) rotate(12deg);animation-timing-function:cubic-bezier(.15,.9,.3,1)}
-  44%{transform:translate(-44vw,-176px) rotate(4deg);animation-timing-function:linear}
-  56%{transform:translate(-38vw,-168px) rotate(12deg);animation-timing-function:cubic-bezier(.15,.9,.3,1)}
-  70%{transform:translate(-4vw,-186px) rotate(2deg);animation-timing-function:ease-out}
-  76%{transform:translate(-2vw,-192px) rotate(-6deg);animation-timing-function:cubic-bezier(.55,0,1,.45)}
-  92%{transform:translate(0,-30px) rotate(-78deg);animation-timing-function:ease-out}
-  96%{transform:translate(0,-38px) rotate(-93deg);animation-timing-function:ease-in}
-  100%{transform:translateY(-32px) rotate(-90deg)}}
+#buddy.comeback{animation:ksLeave 1.6s ease-out reverse}
+#buddy.comeback .bot{animation:hop .4s ease-in-out infinite!important}
 @keyframes ksLeave{0%{transform:none}12%{transform:translate(14px,-16px)}100%{transform:translateX(-130vw)}}
-@keyframes ksRoll{0%{transform:translateX(-130vw) rotate(-720deg)}80%{transform:translateX(8px) rotate(8deg)}92%{transform:translateX(-3px) rotate(-3deg)}100%{transform:none}}
 #buddy.docked{position:absolute;left:30px!important;right:auto!important;bottom:auto;top:170px;width:110px;transition:none}
 #buddy.docked .bot{width:110px;height:128px}
 #buddy.docked .bubble{bottom:136px;right:auto;left:-30px;width:170px;max-width:170px;font-size:12.5px;border-radius:12px 12px 12px 4px}
@@ -423,13 +402,7 @@ document.documentElement.dataset.mode=m; if(A[t.accent]) document.documentElemen
     <g class="lg-a"><path d="M40 74 Q22 64 12 76"/><path d="M40 82 Q20 82 12 98"/></g><g class="lg-b"><path d="M42 88 Q28 96 24 108"/><path d="M44 90 Q36 102 34 110"/></g>
     <g class="lg-b"><path d="M56 74 Q74 64 84 76"/><path d="M56 82 Q76 82 84 98"/></g><g class="lg-a"><path d="M54 88 Q68 96 72 108"/><path d="M52 90 Q60 102 62 110"/></g>
   </g>
-  <g class="blob">
-    <g class="jetpack"><g class="flames"><path class="flame" d="M23 80 Q26.5 95 28 104 Q29.5 95 33 80 Z" fill="#F59E0B"/><path class="flame" d="M63 80 Q66.5 95 68 104 Q69.5 95 73 80 Z" fill="#F59E0B"/><path class="flame" d="M25 80 Q27.5 89 28 94 Q28.5 89 31 80 Z" fill="#FDE68A"/><path class="flame" d="M65 80 Q67.5 89 68 94 Q68.5 89 71 80 Z" fill="#FDE68A"/></g>
-    <g class="smoke" fill="#B4B2A9"><circle cx="28" cy="84" r="3.2"/><circle cx="68" cy="84" r="3.2"/><circle cx="30" cy="88" r="2.3"/><circle cx="66" cy="88" r="2.3"/></g>
-    <rect x="21" y="55" width="14" height="25" rx="5.5" fill="#C9CDD6" stroke="#8A90A0" stroke-width="1.5"/><rect x="61" y="55" width="14" height="25" rx="5.5" fill="#C9CDD6" stroke="#8A90A0" stroke-width="1.5"/>
-    <rect x="21" y="61" width="14" height="3" fill="#FF5CA8"/><rect x="61" y="61" width="14" height="3" fill="#FF5CA8"/>
-    <path d="M24 80 H32 M64 80 H72" stroke="#444441" stroke-width="3" stroke-linecap="round"/></g>
-    <path d="M43 90 V101 M53 90 V101" stroke="#1E2A4A" stroke-width="6" stroke-linecap="round"/>
+      <path d="M43 90 V101 M53 90 V101" stroke="#1E2A4A" stroke-width="6" stroke-linecap="round"/>
     <path d="M33 106 Q33 99 41 99 Q47 99 47 106 Z M49 106 Q49 99 55 99 Q63 99 63 106 Z" fill="#fff" stroke="#2C2C2A" stroke-width="1.5" stroke-linejoin="round"/>
     <path d="M32.5 106.5 H47.5 M48.5 106.5 H63.5" stroke="#2C2C2A" stroke-width="2.5" stroke-linecap="round"/>
     <rect x="38" y="63" width="20" height="29" rx="7" fill="#2B3A67"/>
@@ -1507,8 +1480,7 @@ const LINES={
   corner:["THE CORNER. {name}, I've waited my whole life for this. Nobody will believe us.","It hit the corner, {name}. This is the closest I'll ever get to position one.","Corner hit. {name}, screenshot it. That's going in the monthly report."],
   zoom:["Sorry, {name}. Right answers give me the zoomies.","I just crawled every edge of the viewport, {name}. Zero issues found.","That bounce rate was 100%, {name}. In a good way. For once.","Correct, so I'm doing a lap. This is my core update, {name}.","Okay. I'm fine. I've seen the whole page now. Correct, {name}.","Full DVD screensaver mode. Still waiting for that corner, {name}."],
   leave:["Correct. You clearly don't need me. I'm taking a personal day."],
-  back:["Ran out of fuel, but ehhh… looks like I'm back."],
-  back2:["Turns out mascots don't get a day off."],
+  back:["Okay, I'm back. Turns out mascots don't get a day off."],
   pick:["{letter}? Bold, {name}. Very bold.","{letter}. I have thoughts. I'm keeping them to myself.","Going with {letter}, {name}? That's what the last person said.","{letter}. My gut says yes. My gut has been wrong before.","{letter}, {name}? Interesting. Not wrong-interesting. Just interesting.","{letter}. You sound sure. Are you sure? Okay. Sure.","{name} picks {letter}. The crowd goes mild."],
   checking:["Checking… this is taking longer than a migration sign-off.","One moment, {name}. Waiting on dev to approve your answer.","Checking your answer. Estimated time: two to three sprints.","Hold on, {name}. Google says 'it depends'. Getting a second opinion.","Rendering… this is why nobody likes client-side JavaScript.","Please hold. Your answer is in the crawl queue, {name}.","Loading… my LCP isn't great today, {name}.","Checking. Don't refresh. Last time someone refreshed, we lost a sitemap."],
   crawl:["Legs. Don't look at me, {name}. I'm crawling.","Eight legs, zero robots.txt rules. Nobody can stop me, {name}.","Crawling the site, {name}. Found 3 broken links and someone's lunch.","Sorry, {name}, I'm in full crawler mode. This will take until 3am.","{name}, someone gave me legs and a crawl budget. Watch out."],
@@ -1650,22 +1622,14 @@ function buddyQuit(){
     setTimeout(()=>{ if(!ksoAway) return; el.classList.remove("leaving"); el.classList.add("gone"); },1600); },2600);
   return true;
 }
-/* Comes back by jetpack: a few bursts of speed, runs out of fuel (about 2.9s in), drops, lands dazed. */
+/* Hops back in the way he left, then says so. */
 let backTimers=[];
 function buddyBack(){
   const el=buddyEl(); backTimers.forEach(clearTimeout); ksoAway=3;
-  el.classList.remove("leaving","gone","talking","nofuel"); el.classList.add("jet","jetin");
-  if(matchMedia("(prefers-reduced-motion: reduce)").matches){ el.classList.remove("jet","jetin"); ksoAway=0; buddySay("back"); backTimers=[setTimeout(()=>buddySay("back2"),3000)]; return; }
-  const T=3600;
-  backTimers=[
-    setTimeout(()=>el.classList.add("nofuel"), T*.7),
-    // lands on his side, lies there dazed for a second
-    setTimeout(()=>{ el.classList.remove("jetin"); el.classList.add("fallen","dizzy"); }, T),
-    // gets back up
-    setTimeout(()=>{ el.classList.remove("fallen"); el.classList.add("getup"); }, T+1300),
-    setTimeout(()=>{ el.classList.remove("getup","dizzy"); buddyLookRest(); ksoAway=0; buddySay("back"); }, T+2250),
-    setTimeout(()=>{ el.classList.remove("jet","nofuel"); buddySay("back2",{}, "wave"); }, T+5800)
-  ];
+  el.classList.remove("leaving","gone","talking");
+  const T=matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1600;
+  if(T) el.classList.add("comeback");
+  backTimers=[setTimeout(()=>{ el.classList.remove("comeback"); ksoAway=0; buddySay("back",{}, "wave"); }, T)];
 }
 function buddyPicked(letter){ if(ksoAway) return; if(window.innerWidth<=760){ clearTimeout(buddyTimer); buddyEl().classList.remove("talking"); return; } if(Math.random()<.65) buddySay("pick",{letter}); }
 function buddyScene(scene){
@@ -1693,13 +1657,13 @@ const KS_GROUPS=[
   ["Dashboard",[["intro","First visit only","wave"],["greet","Normal hello","wave"],["streak","Hello when on a streak","party"],["doneToday","After finishing today's quiz","wave"],["idle","Random chatter while you wait",null],["poke","When someone clicks him","jump"]]],
   ["During the quiz",[["start","First question","wave"],["pick","Picking an answer (computer only)",null],["checking","Loading face before the answer (about 1 in 3 questions)","loading"],["last","Last question",null]]],
   ["Right answers",[["correct","Right answer","jump"],["zoom","Right answer + DVD-style bounce round the screen (about 1 in 4)","zoom"],["corner","Only if the bounce hits a corner exactly","party"],["crawl","Grows 8 legs (random, dashboard or right answer)","crawl"],["streak3","Every 3 right in a row","party"]]],
-  ["Rare: K-SO quits (once, on someone's first quiz)",[["leave","He says this, then hops off the screen","quit"],["back","Flies back in by jetpack after sitting out a question, runs out of fuel, falls over and gets up","back"],["back2","Then, once he's dusted himself off","wave"]]],
+  ["Rare: K-SO quits (once, on someone's first quiz)",[["leave","He says this, then hops off the screen","quit"],["back","Hops back in after sitting out a question","back"]]],
   ["Wrong answers (404 face)",[["wrong1","1st wrong answer in the quiz","sad",1],["wrong2","2nd or 3rd wrong answer","sad",3],["wrong3","4th wrong answer or more","sad",5]]],
   ["Results",[["done_great","Score 8 to 10","party"],["done_ok","Score 5 to 7","jump"],["done_low","Score 0 to 4","sad"]]],
   ["Being silly",[["coffee","Idle on the dashboard: has a coffee","coffee"],["wake","Woken up after dozing off (45 seconds with no mouse, keys or taps)","wake"],["dizzy","Poked 3 times in a row","dizzy"]]]
 ];
 const KS_ANIMS=[["Wave","wave"],["Happy jump","jump"],["Party spin","party"],["404 face","sad"],["Loading face","loading"],["8 legs + walk","crawl"],["Walk","stroll"],["DVD bounce","zoom"],["Quit and come back","quit"],["Coffee","coffee"],["Fall asleep","sleep"],["Dizzy","dizzy"],["Back to normal","reset"]];
-function ksReset(){ const el=buddyEl(); buddyZoomStop(); clearTimeout(crawlTimer); ksoAway=0; el.classList.remove("jump","sad","party","wave","loading","crawler","walking","talking","leaving","gone","rollin","coffee","sleep","dizzy","jet","jetin","nofuel","fallen","getup"); backTimers.forEach(clearTimeout); buddyLookRest(); buddyHome(); }
+function ksReset(){ const el=buddyEl(); buddyZoomStop(); clearTimeout(crawlTimer); ksoAway=0; el.classList.remove("jump","sad","party","wave","loading","crawler","walking","talking","leaving","gone","rollin","coffee","sleep","dizzy","comeback"); backTimers.forEach(clearTimeout); buddyLookRest(); buddyHome(); }
 function ksAnim(a,text,vars){
   const el=buddyEl(); vars=Object.assign({score:8,wrong:3,letter:"B"},vars||{});
   if(text) vars.__text=text;
