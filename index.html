@@ -289,12 +289,21 @@ input#nm{border-radius:4px!important;background:transparent!important}
 #buddy .bot svg{overflow:visible}
 #buddy .eye{animation:blink 4.8s infinite;transform-origin:center;transform-box:fill-box}
 #buddy .blob{transform-origin:48px 106px;transform-box:view-box;animation:squish 1.8s ease-in-out infinite}
-#buddy .arm-l{transform-origin:20px 88px;transform-box:view-box;animation:flap 2.4s ease-in-out infinite}
-#buddy .arm-r{transform-origin:76px 88px;transform-box:view-box;animation:flap 2.4s ease-in-out infinite reverse}
+#buddy .arm-l{transform-origin:39px 70px;transform-box:view-box;animation:flap 2.4s ease-in-out infinite}
+#buddy .arm-r{transform-origin:57px 70px;transform-box:view-box;animation:flap 2.4s ease-in-out infinite reverse}
+#buddy .eyes-shut,#buddy .zzz,#buddy .mug{display:none}
+#buddy.sleep .eye{display:none}#buddy.sleep .eyes-shut,#buddy.sleep .zzz{display:inline}#buddy.sleep .bot{animation:snooze 3.2s ease-in-out infinite}
+#buddy .zzz text{transform-box:fill-box;animation:zfloat 2.6s ease-out infinite}#buddy .zzz .z2{animation-delay:1.3s}
+#buddy.coffee .mug{display:inline}#buddy .steam{animation:steam 1.6s ease-in-out infinite}
+#buddy.dizzy .pupil{animation:orbit .45s linear infinite}#buddy.dizzy .bot{animation:wobble .5s ease-in-out 5}
+@keyframes snooze{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(-7deg) translateY(1px)}}
+@keyframes zfloat{0%{opacity:0;transform:translate(0,4px)}25%{opacity:1}100%{opacity:0;transform:translate(7px,-12px)}}
+@keyframes steam{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:.9;transform:translateY(-2px)}}
+@keyframes orbit{0%{transform:translate(4px,0)}25%{transform:translate(0,4px)}50%{transform:translate(-4px,0)}75%{transform:translate(0,-4px)}100%{transform:translate(4px,0)}}
 #buddy .m-wow,#buddy .m-sad,#buddy .f404,#buddy .f-load,#buddy .legs{display:none}
 #buddy.sad .eyes{display:none}#buddy.sad .f404{display:inline}
 #buddy.loading .eyes,#buddy.loading .m-happy,#buddy.loading .m-wow,#buddy.loading .m-sad{display:none!important}#buddy.loading .f-load{display:inline}
-#buddy .spinner{animation:spin2 .9s linear infinite;transform-origin:50px 58px;transform-box:view-box}
+#buddy .spinner{animation:spin2 .9s linear infinite;transform-origin:48px 32px;transform-box:view-box}
 #buddy.loading .blob{animation:squish 1.8s ease-in-out infinite}
 #buddy.crawler .legs{display:inline}#buddy.crawler .arm-l,#buddy.crawler .arm-r{display:none}
 #buddy.crawler .lg-a{animation:scuttle .28s ease-in-out infinite alternate;transform-origin:48px 80px;transform-box:view-box}
@@ -307,7 +316,11 @@ input#nm{border-radius:4px!important;background:transparent!important}
 #buddy.sad .m-happy{display:none}#buddy.sad .m-sad{display:inline}
 #buddy.sad .blob{animation:deflate 1.6s ease-in-out 1 forwards}
 .checking{margin-top:16px;padding-top:14px;font-size:14.5px;font-weight:700;color:var(--muted)}
-#buddy.wave .arm-r{animation:wave .45s ease-in-out 4}
+#buddy .arm-wave{opacity:0}#buddy .forearm{transform-origin:79px 63px;transform-box:view-box}
+#buddy.wave .arm-r{animation:waveHide 1.9s linear 1 forwards}
+#buddy.wave .arm-wave{animation:waveShow 1.9s linear 1 forwards}
+#buddy.wave .forearm{animation:waggle .38s ease-in-out 5 alternate}
+#buddy.crawler .arm-wave{display:none}
 #buddy.wave .arm-l{animation:none}
 #buddy.walking .bot{animation:hop .55s ease-in-out infinite}
 #buddy.walking .blob{animation:hopsquish .55s ease-in-out infinite}
@@ -323,12 +336,14 @@ input#nm{border-radius:4px!important;background:transparent!important}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @keyframes walkbob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
 @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
-@keyframes squish{0%,100%{transform:scale(1,1)}40%{transform:scale(1.06,.93)}70%{transform:scale(.96,1.05)}}
-@keyframes flap{0%,100%{transform:rotate(0)}50%{transform:rotate(12deg)}}
+@keyframes squish{0%,100%{transform:scale(1,1)}40%{transform:scale(1.02,.98)}70%{transform:scale(.99,1.015)}}
+@keyframes flap{0%,100%{transform:rotate(0)}50%{transform:rotate(6deg)}}
 @keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
-@keyframes hopsquish{0%,100%{transform:scale(1.14,.86)}50%{transform:scale(.9,1.12)}}
-@keyframes deflate{0%{transform:scale(1,1)}30%{transform:scale(1.18,.72)}100%{transform:scale(1.1,.82)}}
-@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-40deg)}}
+@keyframes hopsquish{0%,100%{transform:scale(1.06,.94)}50%{transform:scale(.97,1.04)}}
+@keyframes deflate{0%{transform:scale(1,1)}30%{transform:scale(1.04,.9)}100%{transform:scale(1.02,.94)}}
+@keyframes waveShow{0%,96%{opacity:1}100%{opacity:0}}
+@keyframes waveHide{0%,96%{opacity:0}100%{opacity:1}}
+@keyframes waggle{from{transform:rotate(-4deg)}to{transform:rotate(20deg)}}
 @keyframes step{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @keyframes jump{0%,100%{transform:translateY(0) scale(1)}30%{transform:translateY(-34px) scale(1.05,.95)}60%{transform:translateY(0) scale(1.08,.9)}}
 @keyframes wobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
@@ -365,26 +380,37 @@ document.documentElement.dataset.mode=m; if(A[t.accent]) document.documentElemen
   </header>
   <div id="testbar"></div>
 <div id="buddy" aria-live="polite"><div class="bubble" id="buddyBubble"><span id="buddyText"></span><button class="shh" id="buddyShh" aria-label="Hide K-SO" title="Hide K-SO">×</button></div><div class="bot" id="buddyBot" title="K-SO"><svg viewBox="0 0 96 112" width="100%" height="100%" aria-hidden="true">
-  <ellipse class="shadow" cx="48" cy="108" rx="30" ry="4" fill="#000" opacity=".15"/>
-  <g class="legs" stroke="#FF5CA8" stroke-width="6" fill="none" stroke-linecap="round">
-    <g class="lg-a"><path d="M24 70 Q6 58 0 72"/><path d="M20 84 Q2 82 -2 98"/></g><g class="lg-b"><path d="M22 96 Q8 102 6 112"/><path d="M32 102 Q24 108 24 114"/></g>
-    <g class="lg-b"><path d="M72 70 Q90 58 96 72"/><path d="M76 84 Q94 82 98 98"/></g><g class="lg-a"><path d="M74 96 Q88 102 90 112"/><path d="M64 102 Q72 108 72 114"/></g>
+  <ellipse class="shadow" cx="48" cy="109" rx="22" ry="3.5" fill="#000" opacity=".15"/>
+  <g class="legs" stroke="#2B3A67" stroke-width="4" fill="none" stroke-linecap="round">
+    <g class="lg-a"><path d="M40 74 Q22 64 12 76"/><path d="M40 82 Q20 82 12 98"/></g><g class="lg-b"><path d="M42 88 Q28 96 24 108"/><path d="M44 90 Q36 102 34 110"/></g>
+    <g class="lg-b"><path d="M56 74 Q74 64 84 76"/><path d="M56 82 Q76 82 84 98"/></g><g class="lg-a"><path d="M54 88 Q68 96 72 108"/><path d="M52 90 Q60 102 62 110"/></g>
   </g>
   <g class="blob">
-    <g class="arm-l"><path d="M20 88 Q6 80 9 66" stroke="#FF5CA8" stroke-width="9" fill="none" stroke-linecap="round"/></g>
-    <g class="arm-r"><path d="M76 88 Q90 80 87 66" stroke="#FF5CA8" stroke-width="9" fill="none" stroke-linecap="round"/></g>
-    <path d="M14 104 C4 64 22 22 48 20 C74 18 94 62 82 104 Q48 110 14 104 Z" fill="#FF5CA8"/>
-    <path d="M22 100 Q48 106 76 100" stroke="#E0408A" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>
-    <ellipse cx="32" cy="38" rx="8" ry="4.5" fill="#fff" opacity=".5" transform="rotate(-30 32 38)"/>
-    <g class="eyes"><g class="eye"><circle cx="36" cy="58" r="14" fill="#fff"/><circle cx="39" cy="61" r="6.5" fill="#111"/><circle cx="41.5" cy="58" r="2.2" fill="#fff"/></g>
-    <g class="eye"><circle cx="64" cy="55" r="10" fill="#fff"/><circle cx="62.5" cy="57.5" r="4.6" fill="#111"/><circle cx="64" cy="55.5" r="1.6" fill="#fff"/></g></g>
-    <circle cx="24" cy="74" r="4" fill="#FF9AC9"/><circle cx="74" cy="72" r="4" fill="#FF9AC9"/>
-    <g class="m-happy"><path d="M38 78 Q50 90 62 77 Z" fill="#7A1240" stroke="#7A1240" stroke-width="3" stroke-linejoin="round"/><path d="M44 82 Q50 98 57 82 Z" fill="#FF9AC9" stroke="#E0408A" stroke-width="1.5" stroke-linejoin="round"/><path d="M50.5 84 V90" stroke="#E0408A" stroke-width="1.2" stroke-linecap="round"/></g>
-    <g class="m-wow"><ellipse cx="50" cy="82" rx="6" ry="7.5" fill="#7A1240"/><ellipse cx="50" cy="85" rx="3.5" ry="3" fill="#FF9AC9"/></g>
-    <g class="f404"><rect x="17" y="46" width="64" height="24" rx="12" fill="#fff"/><text x="49" y="66" text-anchor="middle" font-family="Montserrat,system-ui,sans-serif" font-size="21" font-weight="900" fill="#7A1240" letter-spacing="1">404</text></g>
-    <g class="f-load"><circle cx="50" cy="58" r="15" fill="#fff"/><circle cx="50" cy="58" r="10" fill="none" stroke="#FFD1E6" stroke-width="4"/><path class="spinner" d="M50 48 A10 10 0 0 1 60 58" fill="none" stroke="#7A1240" stroke-width="4" stroke-linecap="round"/><path d="M42 84 H58" stroke="#7A1240" stroke-width="3.5" stroke-linecap="round"/></g>
-    <g class="m-sad"><path d="M40 86 Q50 77 60 86" stroke="#7A1240" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M26 64 q3 6 0 9 q-3 -3 0 -9" fill="#60A5FA"/></g>
+    <path d="M43 90 V101 M53 90 V101" stroke="#1E2A4A" stroke-width="6" stroke-linecap="round"/>
+    <path d="M33 106 Q33 99 41 99 Q47 99 47 106 Z M49 106 Q49 99 55 99 Q63 99 63 106 Z" fill="#fff" stroke="#2C2C2A" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M32.5 106.5 H47.5 M48.5 106.5 H63.5" stroke="#2C2C2A" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="38" y="63" width="20" height="29" rx="7" fill="#2B3A67"/>
+    <path d="M48 69 V88" stroke="#1E2A4A" stroke-width="1.5" stroke-linecap="round"/>
+    <ellipse cx="48" cy="64" rx="17" ry="5" fill="#C9CDD6" stroke="#8A90A0" stroke-width="1.5"/>
+    <circle cx="48" cy="34" r="30" fill="#FF5CA8"/>
+    <path d="M23 47 Q48 70 73 47" stroke="#E0408A" stroke-width="4" fill="none" opacity=".55" stroke-linecap="round"/>
+    <ellipse cx="33" cy="14" rx="8" ry="3.5" fill="#fff" opacity=".5" transform="rotate(-22 33 14)"/>
+    <path d="M57 8.5 Q67 11 72 19" stroke="#fff" stroke-width="2" opacity=".45" fill="none" stroke-linecap="round"/>
+    <g class="arm-l"><path d="M39 70 Q30.5 84 24 98" stroke="#2B3A67" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="24" cy="101.5" r="4.6" fill="#fff" stroke="#2C2C2A" stroke-width="1.2"/></g>
+    <g class="mug"><path class="steam" d="M18.5 84 q-2 -3 0 -6 q2 -3 0 -6 M23.5 84 q-2 -3 0 -6 q2 -3 0 -6" stroke="#B4B2A9" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M27 91 q5 0 5 4 q0 4 -5 4" stroke="#2C2C2A" stroke-width="1.3" fill="none"/><rect x="15" y="87.5" width="12" height="13" rx="2" fill="#fff" stroke="#2C2C2A" stroke-width="1.2"/><rect x="15.6" y="91.5" width="10.8" height="3" fill="#FF5CA8"/></g>
+    <g class="arm-r"><path d="M57 70 Q65.5 84 72 98" stroke="#2B3A67" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="72" cy="101.5" r="4.6" fill="#fff" stroke="#2C2C2A" stroke-width="1.2"/></g>
+    <g class="arm-wave"><path d="M57 70 L79 63" stroke="#2B3A67" stroke-width="5" fill="none" stroke-linecap="round"/><g class="forearm"><path d="M79 63 L83 41" stroke="#2B3A67" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="83.5" cy="37" r="4.6" fill="#fff" stroke="#2C2C2A" stroke-width="1.2"/></g></g>
+    <g class="eyes"><g class="eye"><circle cx="37" cy="32" r="11" fill="#fff" stroke="#2C2C2A" stroke-width="1.2"/><circle class="pupil" cx="40" cy="33" r="3.6" fill="#111"/></g>
+    <g class="eye"><circle cx="61" cy="31" r="10" fill="#fff" stroke="#2C2C2A" stroke-width="1.2"/><circle class="pupil" cx="63" cy="32" r="3.4" fill="#111"/></g>
+    <path d="M28 17 Q34 14 40 17 M55 16 Q61 13 67 17" stroke="#2C2C2A" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>
+    <g class="eyes-shut"><path d="M28 33 Q37 38 46 33 M52 32 Q61 37 70 32" stroke="#2C2C2A" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>
+    <g class="m-happy"><path d="M44 48 Q49 53 55 47" stroke="#2C2C2A" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>
+    <g class="m-wow"><ellipse cx="49" cy="50" rx="3.5" ry="4.5" fill="#2C2C2A"/></g>
+    <g class="f404"><rect x="20" y="21" width="56" height="22" rx="11" fill="#fff"/><text x="48" y="38.5" text-anchor="middle" font-family="Montserrat,system-ui,sans-serif" font-size="19" font-weight="900" fill="#7A1240" letter-spacing="1">404</text></g>
+    <g class="f-load"><circle cx="48" cy="32" r="13" fill="#fff"/><circle cx="48" cy="32" r="8.5" fill="none" stroke="#FFD1E6" stroke-width="3.5"/><path class="spinner" d="M48 23.5 A8.5 8.5 0 0 1 56.5 32" fill="none" stroke="#7A1240" stroke-width="3.5" stroke-linecap="round"/><path d="M44 51 H54" stroke="#2C2C2A" stroke-width="2.6" stroke-linecap="round"/></g>
+    <g class="m-sad"><path d="M44 52 Q49 47 54 52" stroke="#2C2C2A" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M72 44 q3 6 0 9 q-3 -3 0 -9" fill="#60A5FA"/></g>
   </g>
+  <g class="zzz" font-family="Montserrat,system-ui,sans-serif" font-weight="900" fill="#7A1240"><text class="z1" x="76" y="16" font-size="12">z</text><text class="z2" x="84" y="6" font-size="9">z</text></g>
 </svg></div></div>
 
   <main id="app"><div class="card"><h1>SEO Daily: a daily technical SEO quiz</h1>
@@ -1436,7 +1462,7 @@ const LINES={
   wrong2:["That's {wrong} wrong, {name}. Starting to look like a redirect chain.","{wrong} misses, {name}. I'm not worried. I'm just refreshing Search Console a lot.","{wrong} wrong. {name}, this is how traffic drops start. Slowly, then all at once.","{wrong} wrong so far, {name}. Let's not make it a trend line."],
   wrong3:["{wrong} wrong, {name}. I've opened a ticket for it. It's in the backlog. Forever.","{name}, that's {wrong}. This is starting to look like a manual action.","{wrong} wrong. I've told the client it's an algorithm update, {name}. You're welcome.","Miss number {wrong}, {name}. I've disavowed myself from this quiz.","{wrong}, {name}. Please read the explanations. My face is stuck like this."],
   zoom:["Sorry, {name}. Right answers give me the zoomies.","I just crawled every edge of the viewport, {name}. Zero issues found.","That bounce rate was 100%, {name}. In a good way. For once.","Correct, so I'm doing a lap. This is my core update, {name}.","Okay. I'm fine. I've seen the whole page now. Correct, {name}."],
-  pick:["{letter}? Bold, {name}. Very bold.","{letter}. I have thoughts. I'm keeping them to myself.","Going with {letter}, {name}? That's what the last person said.","{letter}. My gut says yes. My gut is jelly, so.","{letter}, {name}? Interesting. Not wrong-interesting. Just interesting.","{letter}. You sound sure. Are you sure? Okay. Sure.","{name} picks {letter}. The crowd goes mild."],
+  pick:["{letter}? Bold, {name}. Very bold.","{letter}. I have thoughts. I'm keeping them to myself.","Going with {letter}, {name}? That's what the last person said.","{letter}. My gut says yes. My gut has been wrong before.","{letter}, {name}? Interesting. Not wrong-interesting. Just interesting.","{letter}. You sound sure. Are you sure? Okay. Sure.","{name} picks {letter}. The crowd goes mild."],
   checking:["Checking… this is taking longer than a migration sign-off.","One moment, {name}. Waiting on dev to approve your answer.","Checking your answer. Estimated time: two to three sprints.","Hold on, {name}. Google says 'it depends'. Getting a second opinion.","Rendering… this is why nobody likes client-side JavaScript.","Please hold. Your answer is in the crawl queue, {name}.","Loading… my LCP isn't great today, {name}.","Checking. Don't refresh. Last time someone refreshed, we lost a sitemap."],
   crawl:["Legs. Don't look at me, {name}. I'm crawling.","Eight legs, zero robots.txt rules. Nobody can stop me, {name}.","Crawling the site, {name}. Found 3 broken links and someone's lunch.","Sorry, {name}, I'm in full crawler mode. This will take until 3am.","{name}, someone gave me legs and a crawl budget. Watch out."],
   wrong:["Nope. Read the explanation, {name}. It's shorter than a client brief.","Not quite, {name}. Let's call it a learning opportunity, like every agency does.","Wrong one, {name}. Happens to the best of us. Mainly to me.","Missed it, {name}. Still a better guess than most stakeholders make.","Not that one, {name}. Don't worry, nobody reads the quiz logs. Except me. I read them.","Wrong, {name}. But you said it with confidence, and in SEO that's half the job."],
@@ -1446,7 +1472,10 @@ const LINES={
   done_ok:["{score}/10, {name}. Like a good traffic graph: some dips, trending up.","{score}/10. Not bad, {name}. Read the misses and we go again tomorrow."],
   done_low:["{score}/10, {name}. Let's call it a core update and move on.","{score}/10. Rough one, {name}. Tomorrow's a fresh crawl.","{score}/10, {name}. That's not a score, it's a data point. Tomorrow we get a better one."],
   doneToday:["Done for today, {name}. Go do some real SEO. Or check rankings for 40 minutes. Your call.","That's today's quiz done, {name}. Practice mode is open if you're feeling keen."],
-  idle:["I'm just going to wobble here quietly. Like a ranking in its first week.","Psst, {name}. There's news in the side column. Someone at Google said something again.","If anyone asks, I'm doing a content audit.","{name}, have you tried turning the H1 off and on again?","I asked for a raise. They gave me a meta description.","I've been on this page so long I'm basically a layout shift.","I'm not idle. I'm waiting for Search Console to update. Same thing."],
+  idle:["I'm just going to stand here quietly. Like a ranking in its first week.","Psst, {name}. There's news in the side column. Someone at Google said something again.","If anyone asks, I'm doing a content audit.","{name}, have you tried turning the H1 off and on again?","I asked for a raise. They gave me a meta description.","I've been on this page so long I'm basically a layout shift.","I'm not idle. I'm waiting for Search Console to update. Same thing."],
+  coffee:["Coffee number four. Don't tell anyone.","This mug says 'World's okayest mascot'.","I don't even drink coffee. I just like holding it.","Quick coffee break. I've earned it. I haven't done anything, but still."],
+  wake:["I wasn't asleep. I was rendering.","I'm up. I'm up. Was there a core update?","Sorry, {name}. I was waiting for Search Console to load and drifted off.","Wasn't sleeping. Resting my crawl budget."],
+  dizzy:["Okay, okay. I can see three of you now.","Stop. My eyes are doing a redirect loop.","Please. I'm a mascot, not a fidget spinner."],
   poke:["Hey! I'm not a button, {name}.","Please don't poke the mascot. It's in the brand guidelines.","Ow. That's going in my performance review, {name}.","Poke me again and I'm adding a noindex to your profile."]
 };
 let buddyTimer=null, buddyIdle=null, buddyWalk=null, lastLine={};
@@ -1468,7 +1497,7 @@ function buddySay(kind,vars={},anim){
   const t=el.querySelector("#buddyText"); t.textContent="";
   // bold the player's name (set safely as text nodes)
   text.split(name).forEach((part,i,arr)=>{ t.appendChild(document.createTextNode(part)); if(i<arr.length-1){ const b=document.createElement("b"); b.textContent=name; t.appendChild(b); } });
-  el.classList.remove("jump","sad","party","wave"); if(kind!=="checking") el.classList.remove("loading"); void el.offsetWidth;
+  el.classList.remove("jump","sad","party","wave","sleep"); if(kind!=="checking") el.classList.remove("loading"); void el.offsetWidth;
   if(anim) el.classList.add(anim);
   el.classList.add("talking");
   clearTimeout(buddyTimer);
@@ -1531,6 +1560,41 @@ function buddyZoomies(done){
   zoomRAF=requestAnimationFrame(step);
 }
 function buddyPicked(letter){ if(window.innerWidth<=760){ clearTimeout(buddyTimer); buddyEl().classList.remove("talking"); return; } if(Math.random()<.65) buddySay("pick",{letter}); }
+/* Googly eyes follow the mouse; after a few still seconds they drift back to staring into the middle distance. */
+const PUPILS=[...BUDDY.querySelectorAll(".pupil")], EYES=[[37,32,40,33],[61,31,63,32]];
+let lookRAF=0, lookRest=null, lastActive=Date.now();
+function buddyLookAt(mx,my){
+  const svg=BUDDY.querySelector(".bot svg"), r=svg.getBoundingClientRect(); if(!r.width) return;
+  const k=r.width/96, flip=BUDDY.classList.contains("face-left");
+  PUPILS.forEach((p,i)=>{ const [ex,ey]=EYES[i], sx=r.left+(flip?96-ex:ex)*k, sy=r.top+ey*k;
+    let dx=(mx-sx)/k, dy=(my-sy)/k; if(flip) dx=-dx; const d=Math.hypot(dx,dy)||1, m=Math.min(5,d/10);
+    p.setAttribute("cx",(ex+dx/d*m).toFixed(1)); p.setAttribute("cy",(ey+dy/d*m).toFixed(1)); });
+}
+function buddyLookRest(){ PUPILS.forEach((p,i)=>{ p.setAttribute("cx",EYES[i][2]); p.setAttribute("cy",EYES[i][3]); }); }
+function buddyLookDown(){ PUPILS.forEach((p,i)=>{ p.setAttribute("cx",EYES[i][0]-3.5); p.setAttribute("cy",EYES[i][1]+4); }); }
+/* Dozes off after 45 seconds with no mouse, keys, scrolling or taps on the dashboard. */
+function buddyActive(){
+  lastActive=Date.now();
+  if(BUDDY.classList.contains("sleep")){ BUDDY.classList.remove("sleep"); buddyLookRest(); buddySay("wake",{}, "jump"); }
+}
+document.addEventListener("mousemove",e=>{ buddyActive(); if(lookRAF||!buddyOn()) return;
+  lookRAF=requestAnimationFrame(()=>{ lookRAF=0; if(!BUDDY.classList.contains("dizzy")&&!BUDDY.classList.contains("coffee")) buddyLookAt(e.clientX,e.clientY); });
+  clearTimeout(lookRest); lookRest=setTimeout(()=>{ if(!BUDDY.classList.contains("coffee")) buddyLookRest(); },4000); },{passive:true});
+["keydown","scroll","touchstart","pointerdown"].forEach(t=>document.addEventListener(t,buddyActive,{passive:true}));
+setInterval(()=>{ const el=BUDDY;
+  if(VIEW!=="home"||document.hidden||!buddyOn()||el.classList.contains("sleep")||el.classList.contains("walking")||el.classList.contains("crawler")||zoomRAF!==null) return;
+  if(Date.now()-lastActive>45000){ clearTimeout(buddyTimer); el.classList.remove("talking","wave","jump","party","coffee"); el.classList.add("sleep"); }
+},5000);
+let coffeeTimer=null;
+function buddyCoffee(){ const el=buddyEl(); if(!el||!buddyOn()) return; el.classList.add("coffee"); buddyLookDown(); buddySay("coffee");
+  clearTimeout(coffeeTimer); coffeeTimer=setTimeout(()=>{ el.classList.remove("coffee"); buddyLookRest(); },8000); }
+let pokes=[];
+function buddyPoke(){
+  const now=Date.now(); pokes=pokes.filter(t=>now-t<4000); pokes.push(now);
+  if(pokes.length<3){ buddySay("poke",{}, "jump"); return; }
+  pokes=[]; const el=buddyEl(); el.classList.remove("coffee"); el.classList.add("dizzy"); buddySay("dizzy");
+  setTimeout(()=>{ el.classList.remove("dizzy"); buddyLookRest(); },2600);
+}
 function buddyScene(scene){
   const el=buddyEl(); if(!el) return;
   buddyPlace(scene);
@@ -1538,11 +1602,11 @@ function buddyScene(scene){
   el.classList.toggle("peek", scene==="quiz" || window.innerWidth<=760);
   clearInterval(buddyIdle);
   if(scene!=="home"){ buddyHome(); return; }
-  buddyIdle=setInterval(()=>{ if(document.hidden||VIEW!=="home") return; const r=Math.random(); if(r<.18) buddyCrawl(); else if(r<.6) buddyStroll(); else buddySay("idle"); }, 16000);
+  buddyIdle=setInterval(()=>{ if(document.hidden||VIEW!=="home") return; const r=Math.random(); if(BUDDY.classList.contains("sleep")) return; if(r<.16) buddyCrawl(); else if(r<.45) buddyStroll(); else if(r<.62) buddyCoffee(); else buddySay("idle"); }, 16000);
 }
 (function initBuddy(){
   const el=buddyEl(); if(!el) return;
-  document.getElementById("buddyBot").onclick=()=>buddySay("poke",{}, "jump");
+  document.getElementById("buddyBot").onclick=buddyPoke;
   document.getElementById("buddyShh").onclick=e=>{ e.stopPropagation(); el.classList.remove("talking"); };
   const tg=document.getElementById("buddyToggle");
   const sync=()=>{ tg.classList.toggle("on",buddyOn()); el.classList.toggle("off",!buddyOn()); };
